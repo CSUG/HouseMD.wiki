@@ -1,8 +1,8 @@
 Welcome to the insider wiki!
 
 h1. Phrase Modifiers
-* _emphasis_ or __italic emphasis__
-* *strength* or **bold strength**
+* _emphasis_ 
+* *strength* 
 * ?citation?
 * -strikethrough-
 * +underlined text+
