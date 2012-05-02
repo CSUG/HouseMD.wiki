@@ -123,7 +123,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 	
 出现`house`的命令行帮助信息, 则就说明安装成功!
 
-若是其它内容,或是是在`Windows`下, 请尝试下载安装
+若是其它内容,或是在`Windows`下, 请尝试下载安装
 
 ## 下载安装
 
@@ -138,7 +138,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 1. `git clone git@github.com:zhongl/HouseMD.git`
 1. `./sbt assembly`
 
-注意, 编译的过程一些外部依赖会被自动下载, 有可能网络不可访问而导致编译失败, 此需要需要一些走代理, 这里"内幕太多, 不细说"!
+注意, 编译的过程一些外部依赖会被自动下载, 有可能网络不可访问而导致编译失败, 此需要需要一些走代理, 这里"内幕太恐怖, 不细说"!
 
 # 使用
 
@@ -164,7 +164,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 
 	> house -o /path/to/report.log 1234 .*TraceTarget.*
 
-> 让诊断输出的文件/path/to/report.log, 默认情况下输出到目标进程的启动目录的diagnosis.report文件里.
+> 让诊断输出到文件/path/to/report.log, 默认情况下输出到目标进程的启动目录下diagnosis.report文件里.
 
 ## 详细说明
 
@@ -176,7 +176,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 	  
 	    -l, --loaded            regex pattern for loaded class filter
 	                            Default: .+
-	   	-c, --max-probe-count   max probe count for diagnosing last
+            -c, --max-probe-count   max probe count for diagnosing last
 	                            Default: 1000
 	    -o, --output            output file pattern for diagnosis report
 	                            Default: /path/to/diagnosis.report
