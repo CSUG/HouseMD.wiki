@@ -164,7 +164,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 
 	> house -o /path/to/report.log 1234 .*TraceTarget.*
 
-> 让诊断输出到文件/path/to/report.log, 默认情况下输出到目标进程的启动目录下diagnosis.report文件里.
+> 让诊断输出到文件/path/to/report.log(这里请使用绝对路径), 默认情况下输出到目标进程的启动目录下diagnosis.report文件里.
 
 ## 详细说明
 
