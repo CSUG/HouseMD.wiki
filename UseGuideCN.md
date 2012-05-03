@@ -176,7 +176,7 @@ HouseMD满足上面提到的特性要求, 同时目前支持输出的Java程序�
 	  
 	    -l, --loaded            regex pattern for loaded class filter
 	                            Default: .+
-            -c, --max-probe-count   max probe count for diagnosing last
+	    -c, --max-probe-count   max probe count for diagnosing last
 	                            Default: 1000
 	    -o, --output            output file pattern for diagnosis report
 	                            Default: /path/to/diagnosis.report
