@@ -10,6 +10,8 @@ HouseMD-0.2.0 根据 0.1.0的使用反馈进行了重写。
 - `trace`增加调用栈信息输出选项
 - 易于编写新命令的扩展
 
+更多请见[Issues](https://github.com/zhongl/HouseMD/issues?milestone=2&state=closed)
+
 # 背景
 
 请参见[0.1.0的用户指南](https://github.com/zhongl/HouseMD/wiki/UseGuideCN)
