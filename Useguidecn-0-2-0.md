@@ -12,6 +12,8 @@ HouseMD-0.2.0 根据 0.1.0的使用反馈进行了重写。
 
 更多请见[Issues](https://github.com/zhongl/HouseMD/issues?milestone=2&state=closed)
 
+[特性截图](http://my.oschina.net/zhongl/blog/61490)
+
 # 背景
 
 请参见[0.1.0的用户指南](https://github.com/zhongl/HouseMD/wiki/UseGuideCN)
