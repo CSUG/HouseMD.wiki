@@ -24,7 +24,7 @@ HouseMD-0.2.0 根据 0.1.0的使用反馈进行了重写。
 
 在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下, 运行:
 
-    > curl https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
+    > curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
 
 > 若在`Windows`下, 请尝试下载安装
 
