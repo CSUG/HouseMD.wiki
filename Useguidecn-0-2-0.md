@@ -41,10 +41,6 @@ HouseMD-0.2.0 根据 0.1.0的使用反馈进行了重写。
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
 
-在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下, 运行:
-
-	> curl https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
-
 # 关于使用帮助
 
 首先, 输入:
