@@ -75,9 +75,20 @@
 
 `trace`不支持模糊`SimpleName`的匹配, 相信知道`SimpleName`不是一件难事:)
 
-## 我想通过接口来`trace`可以吗?
+## 我想通过接口来`trace`, 可以吗?
 
-v0.2.1可以, 假定你要`trace` `Runnable`, 则执行`trace Runnable+.run`, 则所有 *直接* 实现`Runnable`接口的实现类的run方法都将被`trace`.
+v0.2.1后可以, 假定你要`trace` `Runnable`, 则执行`trace Runnable+.run`, 则所有 *直接* 实现`Runnable`接口的实现类的run方法都将被`trace`.
 
-> 注意, 间接实现不包含在内, 如`C -> B -> A`, 要通过`A`来`trace`的话, `C`不会包含在内.
+> 注意, 间接实现不包含在内, 如`C -> B -> A`, 要通过`A`来`trace`的话, `C`不会包含在内;
 
+> `SimpleName`的自动提示列表中, 为接口的`SimpleName`末尾都有一个`+`标识.
+
+## 我想通过抽象类来`trace`, 可以吗?
+
+v0.2.1后可以, 和接口一样, 执行`trace SimpleName+.methodName`.
+
+> 注意, 若指定方法不是抽象的(`abstract`), 则此方法会被`trace`, 当其直接子类也覆写(`override`)此方法, 覆写的方法也将被`trace`
+
+## 我想区分重载的方法, 可以吗?
+
+呃, 在`trace`命令中无法区分, 但在实时现实的结果中会现实方法的参数列表, 这里是可以区分的.
