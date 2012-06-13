@@ -54,3 +54,30 @@
 ## 我查看方法调用更详细的信息, 怎么做?
 
 执行`trace`命令时, 增加`-d`选项, 如`trace -d SimpleName.methodName`. 之后更详细的信息会输出到一个文件(这文件的路径请通过执行`help trace`, 查看`-d`选项的说明中获知), 其中每行各列的含义说明请见[使用指南](UserGuideCN-0-2-0)
+
+## 我想知道一个方法被哪些方法调用过, 怎么做?
+
+执行`trace`命令时, 增加`-s`选项, 如`trace -s SimpleName.methodName`. 之后方法调用栈的信息会输出到一个文件(这文件的路径请通过执行`help trace`, 查看`-s`选项的说明中获知)
+
+## 我想知道一个类所有方法的调用情况, 怎么做?
+
+执行`trace`是仅键入`SimpleName`就可以了, 如`trace Simplename`.
+
+## `Trace`命令中`SimpleName`支持自动提示补全吗?
+
+支持, 和`loaded`命令一样.
+
+## `Trace`命令中`methodName`支持自动补全吗?
+
+支持, 在键入`SimpleName.`之后, 键入`Tab`会提示所有此类声明的方法(包括public/protected/default/private可见的方法, 但v0.2.1后不含继承下来的方法)
+
+## 我只知道方法名, 不知道`SimpleName`, 怎么办?
+
+`trace`不支持模糊`SimpleName`的匹配, 相信知道`SimpleName`不是一件难事:)
+
+## 我想通过接口来`trace`可以吗?
+
+v0.2.1可以, 假定你要`trace` `Runnable`, 则执行`trace Runnable+.run`, 则所有 *直接* 实现`Runnable`接口的实现类的run方法都将被`trace`.
+
+> 注意, 间接实现不包含在内, 如`C -> B -> A`, 要通过`A`来`trace`的话, `C`不会包含在内.
+
