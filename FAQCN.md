@@ -33,7 +33,7 @@
 
 假定要指定的间隔时间为`3`秒,  执行 `trace -i 3 SimpleName.methodName`, 则实时摘要会每隔`3`秒显示一行最新的信息.
 
-> 更多选项, 请执行`help trace`
+> 更多选项, 请执行`help trace`.
 
 ## 我指定`-t`为`1000`秒, 为什么时间还未到就结束了, 其中有提示`Ended by overlimit`?
 
@@ -41,4 +41,16 @@
 
 > 强烈建议`trace`的周期越短越好;
 
-> 更多选项, 请执行`help trace`
+> 更多选项, 请执行`help trace`.
+
+## `SimpleName`存在重名, 我想用包名来做过滤, 怎么做?
+
+假定要过滤以`com.example`开头的包名, 则执行 `trace -p com\.example.* SimpleName.methodName`, 其结果会将只会显示以`com.example`开头包名下的`SimpleName`的方法调用信息.
+
+> `-p`的值为正则表达式;
+
+> 更多选项, 请执行`help trace`.
+
+## 我查看方法调用更详细的信息, 怎么做?
+
+执行`trace`命令时, 增加`-d`选项, 如`trace -d SimpleName.methodName`. 之后更详细的信息会输出到一个文件(这文件的路径请通过执行`help trace`, 查看`-d`选项的说明中获知), 其中每行各列的含义说明请见[使用指南](UserGuideCN-0-2-0)
