@@ -79,7 +79,6 @@
 
     > housemd 1234
 
-
 ### 帮助
 
 在显示若干行`INFO`信息后, 此时进入`HouseMD`的`Shell`提示符, 键入`help`指令, 可以查看其支持的内置指令:
@@ -91,7 +90,7 @@
     trace     display or output infomation of method invocaton.
     loaded    display loaded classes information.
 
-在`help`后加上命令的名字, 如`loaded`, 便会显示具体命令的帮助信息:
+在`help`后加上指令的名字, 如`loaded`, 便会显示具体指令的帮助信息:
 
     housemd> help loaded
     Usage: loaded [OPTIONS] name
@@ -103,6 +102,13 @@
         name
             class name without package name.
 
+### 退出
+
+退出支持三种方式:
+
+1. 键入`quit`指令
+1. 键入`Ctrl + D`
+1. 键入`Ctrl + C`
 
 ### 常见问题解答
 
@@ -110,19 +116,104 @@
 
 ## 指令范例
 
-### show 
+### `loaded`
 
-TODO
+    housemd> loaded String
+    java.lang.String -> /usr/lib/jvm/java-6-sun-1.6.0.26/jre/lib/rt.jar
 
-### loaded
+> 查看类`java.lang.String`的加载路径
 
+    housemd> loaded -h ScalaObject
+    scala.ScalaObject -> /home/housemd/housemd.jar
+        - com.github.zhongl.housemd.Duck$1@1e859c0
+            - sun.misc.Launcher$AppClassLoader@1cde100
+                - sun.misc.Launcher$ExtClassLoader@16f0472
 
+> 查看类`scala.ScalaObject`的加载路径和类加载器层次.
 
-### trace
+> 注意: BootClassLoader由于不是`Java`语言实现, 所以不会显示.
 
-## 历史版本
+### `trace`
+
+    housemd> trace -t 2 TraceTarget$A.m
+    INFO : probe class TraceTarget$A
+    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    null
+    TraceTarget$A.m(String)         TraceTarget$CL@42719c            2            3ms    TraceTarget$A@401369
+
+    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    null
+    TraceTarget$A.m(String)         TraceTarget$CL@42719c            4            1ms    TraceTarget$A@401369
+
+    INFO : Ended by timeout
+    INFO : reset class TraceTarget$A
+
+> 跟踪接下来2秒内`TraceTarget$A.m`方法的调用
+
+> 每列的含义依次是: 方法全名(含参数列表), 当前类的加载器对象, 总计调用次数, 平均调用耗时, 调用的自身对象
+ 
+    housemd> trace -l 4 TraceTarget$D+.mD1
+    INFO : probe class TraceTarget$D
+    TraceTarget$D.mD1(int)    TraceTarget$CL@42719c            2           <1ms    TraceTarget$B@80cac9
+
+    INFO : Ended by overlimit
+    INFO : reset class TraceTarget$D
+
+> 跟踪接下来4次抽象类`TraceTarget$D`的`mD1`方法的调用
+
+> 这里可以看到, 这个方法调用的触发对象是其实现类`TraceTarget$B`的实例
+
+    housemd> trace -i 4 TraceTarget$D+
+    INFO : probe class TraceTarget$D
+    INFO : probe class TraceTarget$B
+    TraceTarget$B.mC(String)       TraceTarget$CL@42719c            8           <1ms    TraceTarget$B@80cac9
+    TraceTarget$B.mD2(int, int)    TraceTarget$CL@42719c            8           <1ms    TraceTarget$B@80cac9
+    TraceTarget$D.mD1(int)         TraceTarget$CL@42719c            8           <1ms    TraceTarget$B@80cac9
+
+    TraceTarget$B.mC(String)       TraceTarget$CL@42719c           16           <1ms    TraceTarget$B@80cac9
+    TraceTarget$B.mD2(int, int)    TraceTarget$CL@42719c           16           <1ms    TraceTarget$B@80cac9
+    TraceTarget$D.mD1(int)         TraceTarget$CL@42719c           16           <1ms    TraceTarget$B@80cac9
+
+    INFO : Ended by timeout
+    INFO : reset class TraceTarget$D
+    INFO : reset class TraceTarget$B
+
+> 跟踪抽象类`TraceTarget$D`所有方法的调用, 设定每隔4秒进行一次实时摘要显示, 直至默认条件结束
+
+    housemd> trace -d TraceTarget.addOne TraceTarget$A
+    ......
+
+> 跟踪`TraceTarget.addOne`方法和 `TraceTarget$A`的所有方法的调用, 并输出详细日志到文件
+
+> 文件的路径, 请通过`help trace` 查看`-d`选项的说明获知
+
+输出的`detail`文件内容:
+
+    2012-06-14 14:38:29 8ms [main] null TraceTarget.addOne [0] 1
+    2012-06-14 14:38:29 2ms [main] TraceTarget$A@995a79 TraceTarget$A.m [123] void
+    2012-06-14 14:38:30 0ms [main] null TraceTarget.addOne [0] 1
+    2012-06-14 14:38:30 0ms [main] TraceTarget$A@995a79 TraceTarget$A.m [123] void
+
+> 日志每行以一个空格分隔, 每列的含义依次是: 日期, 时间戳, 调用耗时, 调用线程名, 调用方法的自身对象, 调用方法全名, 调用方法参数值列表, 返回值(或异常)
+
+    housemd> trace -s TraceTarget.addOne
+    ......
+
+> 跟踪`TraceTarget.addOne`方法, 并输出其调用栈到文件
+
+> 文件的路径, 请通过`help trace` 查看`-s`选项的说明获知
+
+输出的stack文件内容:
+
+    TraceTarget.addOne(Integer) call by thread [main]
+        TraceTarget.main(TraceTarget.java:42)
+
+更多信息请见[常见问题解答](FAQCN), 或指令帮助
+
+## 历史版本和未来规划
 
 [点击这里查看](../issues/milestones)
+
+
+
 
 ## 参与贡献
 
