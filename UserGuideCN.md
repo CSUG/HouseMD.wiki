@@ -40,7 +40,7 @@
 > curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
 ```
 
-> 若在`Windows`下, 请尝试下载安装
+> `HouseMD`目前对`Windows`还不支持([相关Issue](https://github.com/zhongl/HouseMD/issues/36#issuecomment-6333405)), 期待有需要的同志来贡献代码!
 
 ### 下载安装
 
@@ -50,7 +50,6 @@
 ```
 > java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
 ```
-> 注意: 在 Windows下, `$JAVA_HOME`需改为`%JAVA_HOME%`, 当然不要忘记设置好`JAVA_HOME`.
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
 
