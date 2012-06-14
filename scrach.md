@@ -55,6 +55,8 @@
 
 ## 入门
 
+### 启动
+
 假定你在 **快速安装** 好之后, 在命令行输入:
 
     > housemd -h
@@ -73,13 +75,40 @@
     	pid
     		id of process to be diagnosing.
 
-
 真正要用起来, 则需要拿到你要诊断的`java`进程的`ID`（通过`jps`或`ps`）, 假设`pid`是`1234`, 然后执行:
 
+    > housemd 1234
 
-最快速的入门方法, 莫过于带着好奇心去探索, 从[常见问题解答](FAQCN)
 
-## 指令参考
+### 帮助
+
+在显示若干行`INFO`信息后, 此时进入`HouseMD`的`Shell`提示符, 键入`help`指令, 可以查看其支持的内置指令:
+
+    housemd> help
+
+    quit      terminate the process.
+    help      display this infomation.
+    trace     display or output infomation of method invocaton.
+    loaded    display loaded classes information.
+
+在`help`后加上命令的名字, 如`loaded`, 便会显示具体命令的帮助信息:
+
+    housemd> help loaded
+    Usage: loaded [OPTIONS] name
+        display loaded classes information.
+    Options:
+        -h, --classloader-hierarchies
+            display classloader hierarchies of loaded class.
+    Parameters:
+        name
+            class name without package name.
+
+
+### 常见问题解答
+
+[点击这里查看](FAQCN)
+
+## 指令范例
 
 ### show 
 
