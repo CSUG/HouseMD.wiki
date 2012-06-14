@@ -45,7 +45,7 @@
 ### 下载安装
 
 - [点击这里](https://github.com/zhongl/HouseMD/downloads) 下载最新的版本
-- 执行下面命令:
+- 运行命令:
 
 ```
 > java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
