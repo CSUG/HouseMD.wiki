@@ -32,6 +32,23 @@
 
 ## 安装
 
+### 一个命令行搞定
+
+在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下, 运行:
+
+    > curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
+
+> 若在`Windows`下, 请尝试下载安装
+
+### 下载安装
+
+- [点击这里](https://github.com/zhongl/HouseMD/downloads) 下载最新的版本
+- 执行下面命令:
+
+    > java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
+
+> 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
+
 ## 指令参考
 
 ### show 
@@ -44,7 +61,7 @@ TODO
 
 ## 历史版本
 
-[点击这里](../issues/milestones)
+[点击这里查看](../issues/milestones)
 
 ## 参与贡献
 
