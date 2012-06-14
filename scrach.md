@@ -1,15 +1,10 @@
-
-***
-
-# 简介
-
 `HouseMD` 是一款非常敏捷的`Java`进程运行时的诊断调式命令行工具, 它具备安全易用高效的特点, 让它非常适合在要求严格的线上(生产)环境中使用. 
 
 ## 特性
 
 - 交互式命令行
- - 支持`Tab`自动补全或候选列表
- - 支持命令历史;
+ - 支持`Tab`自动补全或候选列表提示
+ - 支持命令历史
 - 查看加载类
  - 支持跟踪文件来源路径
  - 支持跟踪类加载器层次
@@ -23,34 +18,48 @@
 
 ## 为什么要有`HouseMD`
 
-[点击这里查看](why_housemd)
+[点击这里查看](why-housemd)
 
-# 与`BTrace` 相比
+## 与`BTrace` 相比
 
-- 仅一个`jar`包, 零依赖, 部署简单, 使用简单
-- 
+- 仅一个`jar`包, 部署简单, 使用简单
+- 无需编写脚本, 借助指令完成常见诊断操作, 且切换快速高效
+- 借助命令行提示, 能够快速准确定位要跟踪的目标
+- 支持查看加载类的信息, 这在容器的应用诊断场景非常有用 
+- 通过跟踪限时和限次数的机制, 来控制给跟踪过程带来的消耗
+- 自动检测并解决容器应用中类加载的问题
+- 自身源码精简短小, 易于阅读掌握, 易于定制扩展 
 
-# 安装
+## 安装
 
-# 使用
+## 指令参考
 
-## show 
+### show 
 
-## loaded
+TODO
 
-## trace
+### loaded
 
-# 参与贡献
+### trace
 
-## 对于Scala程序员
+## 历史版本
 
-## 对于Java程序员
+[点击这里](issues/milestones)
 
-# 参考
+## 参与贡献
 
-1. [YJP](http://www.yourkit.com/)
+### 构建
+
+### 测试
+
+### 结构
+
+### 对于Scala程序员
+
+### 对于Java程序员
+
+# 参考资料
+
 1. [BTrace](kenai.com/projects/btrace)
-1. [jps](http://docs.oracle.com/javase/1.5.0/docs/tooldocs/share/jps.html)
 1. [javaagent](http://docs.oracle.com/javase/6/docs/api/java/lang/instrument/package-summary.html)
-1. [基于AOP的日志调试](http://www.tbdata.org/archives/492)
 1. [动态跟踪Java](https://github.com/zhongl/atMonitor/wiki/Dynamic-Tracking-Java-Program)
