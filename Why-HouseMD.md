@@ -1,6 +1,4 @@
 
-# Why HouseMD
-
 分析`Java`程序问题的手段有很多, 从屌丝`System.out.print`, 到高富帅`YJP`, 再到神器`BTrace`. 用好它们都能切实的解决问题. 
 
 那么为什么会需要`HouseMD`呢? 主要是上述手段在, 用于高负载的服务器端`Java`程序诊断中都会有些弊端.
@@ -41,3 +39,13 @@
 - 弱侵入, 目标`Java`程序无需任何修改, 不用重新部署或重启;
 - 有效控制给目标进程带来的资源消耗;
 - 不遗留任何"代码垃圾"等后遗症.
+
+## 参考
+
+1. [YJP](http://www.yourkit.com/)
+1. [BTrace](kenai.com/projects/btrace)
+1. [jps](http://docs.oracle.com/javase/1.5.0/docs/tooldocs/share/jps.html)
+1. [javaagent](http://docs.oracle.com/javase/6/docs/api/java/lang/instrument/package-summary.html)
+1. [基于AOP的日志调试](http://www.tbdata.org/archives/492)
+1. [动态跟踪Java](https://github.com/zhongl/atMonitor/wiki/Dynamic-Tracking-Java-Program)
+1. [HouseMD](https://github.com/zhongl/housemd)
