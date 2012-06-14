@@ -50,6 +50,7 @@
 ```
 > java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
 ```
+> 注意: 在 Windows下, `$JAVA_HOME`需改为`%JAVA_HOME%`, 当然不要忘记设置好`JAVA_HOME`.
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
 
