@@ -32,11 +32,13 @@
 
 ## 安装
 
-### 一个命令行搞定
+### 快速安装
 
 在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下, 运行:
 
-    > curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
+```
+> curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
+```
 
 > 若在`Windows`下, 请尝试下载安装
 
@@ -45,9 +47,37 @@
 - [点击这里](https://github.com/zhongl/HouseMD/downloads) 下载最新的版本
 - 执行下面命令:
 
-    > java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
+```
+> java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
+```
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
+
+## 入门
+
+假定你在 **快速安装** 好之后, 在命令行输入:
+
+    > housemd -h
+
+你会看到`HouseMD`的帮助信息, 如下：
+
+    Usage: housemd [OPTIONS] pid
+    	a runtime diagnosis tool of JVM.
+    Options:
+    	-h, --help
+    		show help infomation of this command.
+    	-p, --port=[INT]
+    		set console local socket server port number.
+    		default: 54321
+    Parameters:
+    	pid
+    		id of process to be diagnosing.
+
+
+真正要用起来, 则需要拿到你要诊断的`java`进程的`ID`（通过`jps`或`ps`）, 假设`pid`是`1234`, 然后执行:
+
+
+最快速的入门方法, 莫过于带着好奇心去探索, 从[常见问题解答](FAQCN)
 
 ## 指令参考
 
@@ -56,6 +86,8 @@
 TODO
 
 ### loaded
+
+
 
 ### trace
 
