@@ -34,7 +34,7 @@
 
 ### 快速安装
 
-在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下, 运行:
+在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下(建议将该路径加入系统PATH变量), 运行:
 
 ```
 > curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
@@ -57,7 +57,7 @@
 
 ### 启动
 
-假定你在 **快速安装** 好之后, 在命令行输入:
+假定你在 **快速安装并将安装路径加入PATH** 之后, 在命令行输入:
 
     > housemd -h
 
