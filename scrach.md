@@ -44,7 +44,7 @@ TODO
 
 ## 历史版本
 
-[点击这里](issues/milestones)
+[点击这里](../issues/milestones)
 
 ## 参与贡献
 
