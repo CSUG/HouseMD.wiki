@@ -14,7 +14,8 @@
  - 支持实时显示跟踪目标的摘要统计
  - 支持输出跟踪目标调用日志文件输出
  - 支持输出跟踪目标调用栈文件输出
-- 查看环境变量和属性(`Comming soon`)
+- 查看环境变量
+- 查看对象属性值
 
 ## 为什么要有`HouseMD`
 
@@ -85,10 +86,12 @@
 
     housemd> help
 
-    quit      terminate the process.
-    help      display this infomation.
-    trace     display or output infomation of method invocaton.
-    loaded    display loaded classes information.
+    quit       terminate the process.
+    help       display this infomation.
+    trace      display or output infomation of method invocaton.
+    loaded     display loaded classes information.
+    env        display system env.
+    inspect    display fields of a class.
 
 在`help`后加上指令的名字, 如`loaded`, 便会显示具体指令的帮助信息:
 
@@ -204,6 +207,30 @@
 
     TraceTarget.addOne(Integer) call by thread [main]
         TraceTarget.main(TraceTarget.java:42)
+
+### `env`
+
+    housemd> env USER
+    USER = housemd
+
+> 查看环境变量`USER`的值
+
+    housemd> env -e T.*
+    TERM                = xterm
+    TYPESAFE_STACK_HOME = /home/housemd/
+
+### `inspect`
+
+    housemd> inspect -l 1 TraceTarget$B.s
+    INFO : Probe class TraceTarget$B
+    TraceTarget$B.s 123 TraceTarget$B@1687e7c TraceTarget$CL@42719c
+
+    INFO : Ended by overlimit
+    INFO : Reset class TraceTarget$B
+
+> 查看`TraceTarget$B`属性名为`s`的值
+
+> 实时显示的行记录每列的含义依次是： 方法全名， 属性值， 自身对象实例 ， 此类的类加载器
 
 更多信息请见[常见问题解答](FAQCN), 或指令帮助
 
