@@ -48,7 +48,7 @@
 - 运行命令:
 
 ```
-> java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar
+> java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar -h
 ```
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
