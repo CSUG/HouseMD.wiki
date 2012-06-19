@@ -1,17 +1,41 @@
-## 开发指南
-
-### 使用`SBT`构建打包
+## 获取源码
 
 1. [Foke](https://github.com/zhongl/HouseMD/fork)我的源码库
-1. 克隆源代码库至本地
-1. 执行`./sbt`, 进入[SBT](https://github.com/harrah/xsbt/wiki)命令行
-1. 执行`assembly`
+1. Fork 成功后, 从自己的库中克隆都本地(注意替换`$yourname`), `git clone https://github.com/$yourname/HouseMD.git housemd`
+
+## 目录结构
+
+- `src`              源代码目录(含单元测试代码)
+- `acceptance-test`  验收测试代码目录
+- `bin`              安装和运行脚本目录
+- `project`          `SBT`构建脚本和插件配置目录
+- `sbt`              `SBT`启动脚本
+
+## 使用`SBT`
+
+执行`./sbt`, 进入[SBT](https://github.com/harrah/xsbt/wiki)命令行.
 
 > 注意, 第一次执行`./sbt`, 此脚本会自动下载`SBT`, 并启动它. 此后有一段较长时间的初始化, 以及下载依赖包的过程, 期间可能会因为`GFW`原因导致一些依赖无法下载, 请为`SBT`设置[HTTP代理](https://github.com/harrah/xsbt/wiki/Setup-Notes).
 
-### 运行测试
+下面的命令全部是在进入`SBT`命令行之后执行的:
 
-在`SBT`命令下, 执行`test`之后, 便会启动单元测试, 它们覆盖了所有`HouseMD`的特性, 在后续的开发中, 请多多参考它们, 编写好自己的单元测试.
+`> compile`
+
+> 编译源码
+
+`> test`
+
+> 执行测试用例
+
+`> assembly`
+
+> 打包 
+
+## 准备开发环境
+
+`HouseMD`使用主要编程语言是[scala](http://www.scala-lang.org), 采用[IntelliJ IDEA](http://www.jetbrains.com/idea/)作为开发环境. 如果你也在使用IntelliJ IDEA那将使得后面的过程非常顺利.
+
+1.  
 
 另外, 源码根目录下有个名为`acceptence-test`的目录, 这里仅有一个用`Java`编写的测试范例, 目前用于人肉测试(期待牛人自动化这一个过程), 大致的步骤是:
 
