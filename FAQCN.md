@@ -92,3 +92,7 @@ v0.2.1后可以, 和接口一样, 执行`trace SimpleName+.methodName`.
 ## 我想区分重载的方法, 可以吗?
 
 呃, 在`trace`命令中无法区分, 但在实时现实的结果中会现实方法的参数列表, 这里是可以区分的.
+
+##  Unable to open socket file: target process not responding or HotSpot VM not loaded
+
+访问权限受限导致无法`attach`目标进程, 请使用启动目标进程的账户再次尝试.
