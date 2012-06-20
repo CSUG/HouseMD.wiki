@@ -37,24 +37,56 @@
 
 ### [IntelliJ IDEA](http://www.jetbrains.com/idea/) (推荐首选)
 
-1. [下载]()`IDEA`的社区版(免费)
+1. [下载](http://www.jetbrains.com/idea/download/)`IDEA`的社区版(免费)
 1. 启动`IDEA`, 选择菜单`File` -> `Settings` -> `Plugins` 中搜索并安装`Scala`插件
 1. 在`SBT`的命令行下, 执行`gen-idea`, 便会生成`IDEA`的项目文件
-1. 在`IDEA`中, 选择菜单`File` -> `Open Project` 打开项目, 既可开始为`HouseMD`贡献你的智慧了:)
+1. 在`IDEA`中, 选择菜单`File` -> `Open Project` 打开项目, 马上开始为`HouseMD`贡献你的智慧了:)
 
-### [eclipse](http://www.eclipse.org)
+### [Scala-IDE for Eclipse](http://www.scala-ide.org)
 
-另外, 源码根目录下有个名为`acceptence-test`的目录, 这里仅有一个用`Java`编写的测试范例, 目前用于人肉测试(期待牛人自动化这一个过程), 大致的步骤是:
+1. 不多废话, 请参考[官方文档](http://scala-ide.org/docs/user/gettingstarted.html)安装配置
+1. 在`SBT`的命令行下, 执行`eclipse`, 便会生成`Eclipse`的项目文件
+1. 在`Eclipse`中打开项目, 马上开始为`HouseMD`贡献你的智慧了:)
 
-1. 编译, `javac TraceTarget.java`;
-1. 运行, `java TraceTarget`;
-1. 通过`jps`或`ps`得到`PID`, 启动`HouseMD`执行各种测试用例.
+> 注意, `Scala-IDE`目前对`Scala project`中混合有`.java`文件的支持不是很好, 打开项目后你发现`.java`的文件会有编译错误提示, 这个是可以忽略的, 因为只需要用`SBT`进行编译构建就可以了. 
 
-### 结构
+## 贡献什么
 
-### 对于Scala程序员
+原则上, 只要是对`HouseMD`有帮助的都可以, 例如但不限于:
 
-### 对于Java程序员
+- 解决已有的[Issue](../issues)
+- 提交新的[Issue](../issues/new), 功能特性, 改进, 缺陷都可以
+- 新增或修订[Wiki](./)页
+- 分享`HouseMD`的使用和开发经验技巧, 记得[邮件](mailto:zhong.lunfu@gmail.com)告诉我链接, 我会放到[Wiki Home](./)让更多人知道
+
+## 提交贡献
+
+提交你的贡献之前, 请做到下面几点小小的要求:
+
+1. 请确保你的贡献有相应的[Issue](../issues), 这样方便大家了解贡献的上下文背景, 甚至一同参与讨论
+1. 提交中必须含有相应的单元测试代码, 单元测试代码应能清晰的说明且验证你提供了哪些特性上的变化
+ - 强烈建议参考`HouseMD`已有的[测试用例](../blob/master/src/test/scala/com/github/zhongl/housemd), 采用`FunSpec`风格能够更容易的清晰表达其意图.
+1. 提交之前, 请确保单元测试全部通过
+
+在你的代码提交到你的github上(获取源代码时Fork产生的库)后, 请点击`Pull Request`向我发起请求, 并在提交的表单中清晰描述你的提交目的和变化要点, Github会自动邮件通知我, 随后我会第一时间处理. 更多操作帮助请见[Using Pull Request](https://help.github.com/articles/using-pull-requests).
+
+
+## 扩展指令的建议
+
+没有比新增一些更酷的指令, 更让人兴奋的啦~
+
+### 用Scala编写
+
+请参考代码:
+
+1. 
+
+### 用Java编写
+
+请参考代码:
+
+
+有疑问请提交[Issue](../issues/new), 我们一起来讨论:)
 
 # 参考资料
 
