@@ -92,7 +92,7 @@
 1. [env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java)
 1. [inspect](../blob/master/src/main/java/com/github/zhongl/housemd/command/Inspect.java)
 
-新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)第`55`行中增加以下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
+新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)第`55`行中增加一下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
 
 更多相关疑问请提交[Issue](../issues/new), 我们一起来讨论:)
 
