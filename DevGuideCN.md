@@ -31,6 +31,8 @@
 
 > 打包 
 
+更多`SBT`的使用请细看[官方文档](https://github.com/harrah/xsbt/wiki)
+
 ## 准备开发环境
 
 `HouseMD`使用主要编程语言是[Scala](http://www.scala-lang.org)和[Java](http://www.java.com/), 下面是常用`IDE`准备说明, 若你喜欢的工具不在此列, 我表示很遗憾, 请咨询[Google](http://www.google.com): `scala $your_favorite_ide_or_editor`
