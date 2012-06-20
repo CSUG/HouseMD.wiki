@@ -242,6 +242,10 @@
 
 欢迎任何疑问, 建议还有缺陷, 请至[这里](https://github.com/zhongl/HouseMD/issues/new)提交给我.
 
+## 参与贡献
+
+请仔细阅读[开发指南](DevGuideCN).
+
 ## 后记
 
 `HouseMD`是基于字节码技术的诊断工具, 因此除了`Java`意外, 任何最终以字节码形式运行于`JVM`之上的语言, `HouseMD`都支持对它们进行诊断, 如`Clojure`(感谢[@Killme2008](http://fnil.net/)提供了它的[使用入门]((http://www.blogjava.net/killme2008/archive/2012/06/15/380822.html))), `scala`, `Groovy`, `JRuby`, `Jython`, `kotlin`等.
