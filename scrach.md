@@ -81,12 +81,15 @@
 
 请参考代码:
 
-1. 
+1. [loaded](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Loaded.scala)
+1. [trace](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)
 
 ### 用Java编写
 
 请参考代码:
 
+1. [Env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java)
+1. [Inspect](../blob/master/src/main/java/com/github/zhongl/housemd/command/Inspect.java)
 
 有疑问请提交[Issue](../issues/new), 我们一起来讨论:)
 
