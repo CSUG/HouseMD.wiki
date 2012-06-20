@@ -40,15 +40,17 @@
 1. [下载](http://www.jetbrains.com/idea/download/)`IDEA`的社区版(免费)
 1. 启动`IDEA`, 选择菜单`File` -> `Settings` -> `Plugins` 中搜索并安装`Scala`插件
 1. 在`SBT`的命令行下, 执行`gen-idea`, 便会生成`IDEA`的项目文件
-1. 在`IDEA`中, 选择菜单`File` -> `Open Project` 打开项目, 马上开始为`HouseMD`贡献你的智慧了:)
+1. 在`IDEA`中, 选择菜单`File` -> `Open Project` 打开项目, 马上开始为`HouseMD`贡献你的智慧吧:)
 
 ### [Scala-IDE for Eclipse](http://www.scala-ide.org)
 
 1. 不多废话, 请参考[官方文档](http://scala-ide.org/docs/user/gettingstarted.html)安装配置
 1. 在`SBT`的命令行下, 执行`eclipse`, 便会生成`Eclipse`的项目文件
-1. 在`Eclipse`中打开项目, 马上开始为`HouseMD`贡献你的智慧了:)
+1. 在`Eclipse`中打开项目, 马上开始为`HouseMD`贡献你的智慧吧:)
 
-> 注意, `Scala-IDE`目前对`Scala project`中混合有`.java`文件的支持不是很好, 打开项目后你发现`.java`的文件会有编译错误提示, 这个是可以忽略的, 因为只需要用`SBT`进行编译构建就可以了. 
+> 注意, 有可能打开项目后你发现`.java`的文件会有编译错误提示, 也许`Scala-IDE`目前对`Scala project`中混合有`.java`文件的支持不是很好, 这个是可以忽略的, 因为只需要用`SBT`进行编译构建就可以了. 
+
+> 如果你知道怎么解决请[邮件](mailto:zhong.lunfu@gmail.com)告诉我, 谢谢
 
 ## 贡献什么
 
