@@ -4,4 +4,4 @@
 
 [开发指南](wiki/DevGuideCN)
 
-[Use Cases](UseCases)
+[Use Cases](wiki/UseCases)
