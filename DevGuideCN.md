@@ -1,6 +1,6 @@
 ## 获取源码
 
-1. [Foke](https://github.com/zhongl/HouseMD/fork)我的源码库
+1. [Fork](https://github.com/zhongl/HouseMD/fork)我的源码库
 1. Fork 成功后, 从自己的库中克隆都本地(注意替换`$yourname`), `git clone https://github.com/$yourname/HouseMD.git housemd`
 
 ## 目录结构
