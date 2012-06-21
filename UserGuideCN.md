@@ -182,10 +182,9 @@
 
     housemd> trace -d TraceTarget.addOne TraceTarget$A
     ......
+    INFO : You can get invocation detail from /tmp/trace/19987@hostname/detail
 
 > 跟踪`TraceTarget.addOne`方法和 `TraceTarget$A`的所有方法的调用, 并输出详细日志到文件
-
-> 文件的路径, 请通过`help trace` 查看`-d`选项的说明获知
 
 输出的`detail`文件内容:
 
@@ -198,10 +197,9 @@
 
     housemd> trace -s TraceTarget.addOne
     ......
+    INFO : You can get invocation stack from /tmp/trace/19987@hostname/stack
 
 > 跟踪`TraceTarget.addOne`方法, 并输出其调用栈到文件
-
-> 文件的路径, 请通过`help trace` 查看`-s`选项的说明获知
 
 输出的stack文件内容:
 
