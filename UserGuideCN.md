@@ -139,10 +139,10 @@
 
     housemd> trace -t 2 TraceTarget$A.m
     INFO : probe class TraceTarget$A
-    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    null
+    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    [Static Method]
     TraceTarget$A.m(String)         TraceTarget$CL@42719c            2            3ms    TraceTarget$A@401369
 
-    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    null
+    TraceTarget$A.m(int, String)    TraceTarget$CL@42719c            0            -ms    [Static Method]
     TraceTarget$A.m(String)         TraceTarget$CL@42719c            4            1ms    TraceTarget$A@401369
 
     INFO : Ended by timeout
