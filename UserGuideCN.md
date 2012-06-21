@@ -217,6 +217,8 @@
     TERM                = xterm
     TYPESAFE_STACK_HOME = /home/housemd/
 
+> 查看所有以`T`开头的环境变量的值
+
 ### `inspect`
 
     housemd> inspect -l 1 TraceTarget$B.s
@@ -228,7 +230,7 @@
 
 > 查看`TraceTarget$B`属性名为`s`的值
 
-> 实时显示的行记录每列的含义依次是： 方法全名， 属性值， 自身对象实例 ， 此类的类加载器
+> 实时显示的行记录每列的含义依次是： 属性全名， 属性值， 自身对象实例 ， 此类的类加载器
 
 更多信息请见[常见问题解答](FAQCN), 或指令帮助
 
