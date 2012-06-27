@@ -107,7 +107,7 @@
 
 请确保参数选项的声明, 使用在声明属性的位置完成的, 目的是为了保证在执行`Command`的`parse`方法之前, 所有的声明已完成.
 
-操作的细节请参考代码作为示例吧:
+细节请参考代码作为示例:
 
 - [Loaded.scala](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Loaded.scala)
 - [Trace.scala](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)
@@ -131,13 +131,27 @@
 
 ### TransformCommand
 
-要实现一个比[trace](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)更牛逼的指令, 前面的方法已经足够让你办到了. 但我还是强烈推荐继承``
+要实现一个比[trace](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)更牛逼的指令, 前面的方法已经足够让你办到了. 但我还是强烈推荐继承`TransformCommand`, 它已经帮你实现了字节码增强的部分(这部分是有很多陷阱的, 除非你有足够的经验, 真的如此我热切的希望你能帮我改进它), 还有常规选项(如`-i`,`-t`,`-l`以及`-p`) 剩下你需要做的是:
 
+1. 声明参数
+1. 实现`isCandidate`方法, 以过滤那些需要进行字节码增强的类, 
+1. 实现`isDecorating`方法,以过滤那些需要进行字节码增强的类的方法,
+1. 实现`hook`方法, 返回一个回调对象, 它的方法会在特定的时机被调用:
+ 1. `enterWith`会在所跟踪的方法进入之前调用, `Context`对象有方法上下文的数据
+ 1. `exitWith` 会在所跟踪的方法退出之后调用, `Context`对象有方法上下文的数据
+ 1. `heartbeat`会像心跳一样被调用(可能一会快,可能一会慢), 主要用于实时显示信息, 如`trace`的调用摘要, `now`是当前时间(毫秒)
+ 1. `finalize` 会在指令结束前调用, 主要用于释放清理资源, 一旦指令运行中出现了异常, `Option[Throwable]`会传入它.
+ 
+细节请参考代码作为示例:
+
+- [Trace.scala](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)
+- [Inspect.java](../blob/master/src/main/java/com/github/zhongl/housemd/command/Inspect.java)
 
 ### Completer
 
 要想自定义的指令具备良好的交互体验, 那么支持参数自动补全这个功能一定要提供. 实现这点就需要实现`Completer`接口的`complete`方法, 具体怎么做, 文字不好描述, 还是看源码吧. 
 
+### 不要忘了最后一步
 
 新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)第`55`行中增加一下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
 
