@@ -168,7 +168,7 @@
 
 ### 不要忘了最后一步
 
-新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)中`agentOption`的值(`:: Nil`之前)增加一下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
+新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)中`agentOptions`的值(`:: Nil`之前)增加一下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
 
 更多相关疑问请提交[Issue](../issues/new), 我们一起来讨论:)
 
