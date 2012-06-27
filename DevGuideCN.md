@@ -78,6 +78,54 @@
 
 没有比新增一些更酷的指令, 更让人兴奋的啦~
 
+`HouseMD`目前已实现的指令有两种, 一种是继承`Command`, 另一种则继承`TransformCommand`, 下面具体说明二者.
+
+### Command
+
+像[env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java) 这样不需要用到`Instrumentation`指令, 可以直接继承`Command`, 将自定义指令的逻辑实现在`run`方法中.
+
+> 切记, 指令只能有一个构造器, 因为只有第一个构造器会被用于实例化指令; 并且, 构造器应至少有一个参数是`PrintOut`, 用以`Command`的初始化, 它是用来向控制台回显信息的. 不用担心如何构造一个`PrintOut`的实例, 只用留好这个参数, `HouseMD`会帮我们搞定.
+
+#### 每个指令是如何被执行的呢? 
+
+典型的过程是:
+
+1. 首先, 每个`Command`的具体实现类会被[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)引导给[Duck](../blob/master/src/main/scala/com/github/zhongl/housemd/duck/Duck.java)并由[Telephone](../blob/master/src/main/scala/com/github/zhongl/housemd/duck/Telephone.scala)来实例化它们,
+1. 在`housemd>`提示下输入一串字符, 按下回车后, 这串字符会被拆分为为指令和其参数选项两个部分, 通过指令部分匹配相应指令的实例, 而参数选项的部分则交由指令实例的`parse`方法进行解析, 
+1. 解析完成后, 指令实例的`run`方法会被调用
+
+#### 如何声明参数选项
+
+`Command`提供了三种方法来实现声明:
+
+- `flag` 声明布尔类型的选项, 通常用于开启什么模式或特定的动作, 例如`loaded`指令的`-h`选项
+- `option` 声明除布尔类型之外的单值选项, 选项是必须有默认值的, 例如`trace`的`-p`选项
+- `parameter` 声明参数, 可以是单值或多值, 可以是必选
+
+#### 没有`Instrumentation`的`Command`实现能做什么? 
+
+运行在目标进程的环境中, 很多`JVM`提供的工具方法就可以拿来了:
+
+- 像[env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java), 就是通过`java.lang.System.getenv()`来实现查看目标进程的系统环境变量( 顺便提一下, 我刻意没有实现查看`Properities`的功能, 留给大家练手用 :D ) 
+- 还可以利用`java.lang.management.ManagementFactory`获得系统提供的管理Bean, 来实现诸如: 查看线程数, 内存, 执行`Full GC`等等
+
+总之, 发挥你的想象力, 指令可以运行在目标进程中了, 还有什么可以直接拿来用的呢?
+
+### Instrumentation
+
+若是要用到`Instrumentation`的指令, 也同样要继承`Command`, 与 [env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java), 但构造器就要多一个`Instrumentation`的参数, 如[loaded](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Loaded.scala). `HouseMD`在实例化指令的时候, 会将`Instrumentation`的实例传入.
+
+> 指令的构造器最多就`Instrumentation`和`PrintOut`两个参数, 多了会导致实例化失败.
+
+### TransformCommand
+
+要实现一个比[trace](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)更牛逼的指令, 前面的方法已经足够让你办到了. 但我还是强烈推荐继承``
+
+
+### Completer
+
+要想自定义的指令具备良好的交互体验, 那么支持参数自动补全这个功能一定要提供. 实现这点就需要实现`Completer`接口的`complete`方法, 具体怎么做, 文字不好描述, 还是看源码吧. 
+
 ### 用Scala编写
 
 请参考代码:
@@ -98,6 +146,6 @@
 
 # 参考资料
 
-1. [BTrace](http://kenai.com/projects/btrace)
+1. [BTrace](kenai.com/projects/btrace)
 1. [javaagent](http://docs.oracle.com/javase/6/docs/api/java/lang/instrument/package-summary.html)
 1. [动态跟踪Java](https://github.com/zhongl/atMonitor/wiki/Dynamic-Tracking-Java-Program)
