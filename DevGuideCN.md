@@ -149,18 +149,18 @@
 
 ### Context
 
-  className: String 
-  methodName: String
-  loader: ClassLoader              // className 所指 Class的 ClassLoader
-  arguments: Array[AnyRef],        // 方法调用参数值数组
-  descriptor: String,              // 方法的在字节码中的描述形式, 例如(Ljava/lang/String;)Ljava/lang/String; 表示方法有个String类型的参数, 返回值也是String类型
-  isVoidReturn: Boolean,           // true的话表示方法返回值为void
-  thisObject: AnyRef,              // 当前方法的宿主对象, 等同于BTrace中@self 传入的对象
-  started: Long,                   // 方法调用的开始时间(毫秒)
-  stack: Array[StackTraceElement], // 方法的调用栈
-  thread: Thread,                  // 调用该方法的线程
-  stopped: Option[Long],           // 方法调用的结束时间(毫秒), 方法调用前此值为stopped.get会抛异常, 方法调用后为stopped.get会获得时间
-  resultOrException: Option[AnyRef]// 如果方法调用正常结束, 则为返回值(void时,为null); 反之, 是异常对象 
+    className: String 
+    methodName: String
+    loader: ClassLoader              // className 所指 Class的 ClassLoader
+    arguments: Array[AnyRef],        // 方法调用参数值数组
+    descriptor: String,              // 方法的在字节码中的描述形式, 例如(Ljava/lang/String;)Ljava/lang/String; 表示方法有个String类型的参数, 返回值也是String类型
+    isVoidReturn: Boolean,           // true的话表示方法返回值为void
+    thisObject: AnyRef,              // 当前方法的宿主对象, 等同于BTrace中@self 传入的对象
+    started: Long,                   // 方法调用的开始时间(毫秒)
+    stack: Array[StackTraceElement], // 方法的调用栈
+    thread: Thread,                  // 调用该方法的线程
+    stopped: Option[Long],           // 方法调用的结束时间(毫秒), 方法调用前此值为stopped.get会抛异常, 方法调用后为stopped.get会获得时间
+    resultOrException: Option[AnyRef]// 如果方法调用正常结束, 则为返回值(void时,为null); 反之, 是异常对象 
 
 ### Completer
 
