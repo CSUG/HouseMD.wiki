@@ -98,6 +98,6 @@
 
 # 参考资料
 
-1. [BTrace](kenai.com/projects/btrace)
+1. [BTrace](http://kenai.com/projects/btrace)
 1. [javaagent](http://docs.oracle.com/javase/6/docs/api/java/lang/instrument/package-summary.html)
 1. [动态跟踪Java](https://github.com/zhongl/atMonitor/wiki/Dynamic-Tracking-Java-Program)
