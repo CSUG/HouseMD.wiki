@@ -100,7 +100,19 @@
 
 - `flag` 声明布尔类型的选项, 通常用于开启什么模式或特定的动作, 例如`loaded`指令的`-h`选项
 - `option` 声明除布尔类型之外的单值选项, 选项是必须有默认值的, 例如`trace`的`-p`选项
-- `parameter` 声明参数, 可以是单值或多值, 可以是必选
+- `parameter` 声明参数, 
+ - 可以声明多个参数, 输入的顺序与声明的顺序一致
+ - 可以是单值或多值, 多个参数的情况下, 只允许最后一个参数是多值 
+ - 可以设定默认值, 不设的话表明必须要输入参数.
+
+请确保参数选项的声明, 使用在声明属性的位置完成的, 目的是为了保证在执行`Command`的`parse`方法之前, 所有的声明已完成.
+
+操作的细节请参考代码作为示例吧:
+
+- [Loaded.scala](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Loaded.scala)
+- [Trace.scala](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)
+- [Env.java](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java)
+- [Inspect.java](../blob/master/src/main/java/com/github/zhongl/housemd/command/Inspect.java)
 
 #### 没有`Instrumentation`的`Command`实现能做什么? 
 
@@ -126,19 +138,6 @@
 
 要想自定义的指令具备良好的交互体验, 那么支持参数自动补全这个功能一定要提供. 实现这点就需要实现`Completer`接口的`complete`方法, 具体怎么做, 文字不好描述, 还是看源码吧. 
 
-### 用Scala编写
-
-请参考代码:
-
-1. [loaded](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Loaded.scala)
-1. [trace](../blob/master/src/main/scala/com/github/zhongl/housemd/command/Trace.scala)
-
-### 用Java编写
-
-请参考代码:
-
-1. [env](../blob/master/src/main/java/com/github/zhongl/housemd/command/Env.java)
-1. [inspect](../blob/master/src/main/java/com/github/zhongl/housemd/command/Inspect.java)
 
 新增的指令需在[House](../blob/master/src/main/scala/com/github/zhongl/housemd/house/House.scala)第`55`行中增加一下, 现在方式有点土, 欢迎高手来改进[它](../issues/51).
 
