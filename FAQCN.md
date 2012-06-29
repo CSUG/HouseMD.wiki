@@ -100,3 +100,7 @@ v0.2.1后可以, 和接口一样, 执行`trace SimpleName+.methodName`.
 ## Invalid or corrupt jarfile /home/admin/housemd/housemd.jar
 
 网络问题导致`jar`下载得不完整, 请尝试重新下载.
+
+## 在Windows的SecureCRT中, `HouseMD`键入回退(Backspace)无响应
+
+在 Windows下, 使用SecureCRT是请确保终端类型是Linux, 即菜单Options -> Session Options -> Terminal -> Emulation -> Terminal 的选项是Linux.
