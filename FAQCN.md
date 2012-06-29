@@ -96,3 +96,7 @@ v0.2.1后可以, 和接口一样, 执行`trace SimpleName+.methodName`.
 ##  Unable to open socket file: target process not responding or HotSpot VM not loaded
 
 访问权限受限导致无法`attach`目标进程, 请使用启动目标进程的账户再次尝试.
+
+## Invalid or corrupt jarfile /home/admin/housemd/housemd.jar
+
+网络问题导致`jar`不完整, 请尝试重新下载.
