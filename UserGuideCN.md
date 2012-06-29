@@ -54,6 +54,8 @@
 
 > 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
 
+> 注意: 在 Windows下, 使用SecureCRT是请确保终端类型是`Linux`, 即菜单Options -> Session Options -> Terminal -> Emulation -> Terminal 的选项是`Linux`. 
+
 ## 入门
 
 ### 启动
