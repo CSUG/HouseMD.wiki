@@ -95,7 +95,7 @@ v0.2.1后可以, 和接口一样, 执行`trace SimpleName+.methodName`.
 
 ##  Unable to open socket file: target process not responding or HotSpot VM not loaded
 
-访问权限受限导致无法`attach`目标进程, 请使用启动目标进程的账户再次尝试.\
+访问权限受限导致无法`attach`目标进程, 请使用启动目标进程的账户再次尝试.
 
 即使用户不变，在VirtualBox的共享目录下执行houseMD依然出现同样问题，请把houseMD和目标程序迁移到非共享目录再次尝试.
 
