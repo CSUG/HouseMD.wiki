@@ -31,36 +31,46 @@
 - 自动检测并解决容器应用中类加载的问题
 - 自身源码精简短小, 易于阅读掌握, 易于定制扩展 
 
+
+
 ## 安装
 
-### 快速安装
+> Github已经不支持下载(<https://github.com/blog/1302-goodbye-uploads>), 所以原有安装方式已不被支持, 你只能通过编译源代码打包使用.
 
-在`Linux`或`Unix`的系统下, 在要安装`HouseMD`的路径下(建议将该路径加入系统PATH变量), 运行:
+## 编译打包
 
-```
-> curl -Lk https://raw.github.com/zhongl/HouseMD/master/bin/install | bash
-```
+在此之前需要有:
 
-> `HouseMD`目前对`Windows`还不支持([相关Issue](https://github.com/zhongl/HouseMD/issues/36#issuecomment-6333405)), 期待有需要的同志来贡献代码!
+- JDK 6 +
+- [sbt](https://github.com/harrah/xsbt)
 
-### 下载安装
+到命令行下, 执行下面的命令:
 
-- [点击这里](https://github.com/zhongl/HouseMD/downloads) 下载最新的版本
-- 运行命令:
+    $ git clone https://github.com/zhongl/HouseMD.git housemd
+    $ cd housemd
+    $ sbt proguard
 
-```
-> java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd-assembly-x.x.x.jar -h
-```
+在`target/scala-x.x.x/`会生成一个名为 `housemd_x.x.x-x.x.x.min.jar` 可执行包.
 
-> 注意: 在 Mac OSX下, 选项`-Xbootclasspath`是不需要的.
+> 注意: 此版本尚不支持Windows, 欢迎你来帮大家实现.
 
-> 注意: 在 Windows下, 使用SecureCRT是请确保终端类型是`Linux`, 即菜单Options -> Session Options -> Terminal -> Emulation -> Terminal 的选项是`Linux`. 
+## 运行
+
+    $ java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd_x.x.x-x.x.x.min.jar [OPTIONS] <pid>
+
+> 注意: 在 Mac OSX,  `-Xbootclasspath` 可以不要.
+
+> 建议根据上面的命令行创建一个启动脚本, 方便日后使用.
+
+
+First all, suppose you created launch script file named `housemd`, type:
+
 
 ## 入门
 
 ### 启动
 
-假定你在 **快速安装并将安装路径加入PATH** 之后, 在命令行输入:
+假定你创建了一个名为`housemd`的启动脚本, 并将它配置到了 **PATH** 中, 在命令行输入:
 
     > housemd -h
 
