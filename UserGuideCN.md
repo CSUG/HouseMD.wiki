@@ -63,9 +63,6 @@
 > 建议根据上面的命令行创建一个启动脚本, 方便日后使用.
 
 
-First all, suppose you created launch script file named `housemd`, type:
-
-
 ## 入门
 
 ### 启动
