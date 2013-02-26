@@ -35,13 +35,14 @@
 
 ## 安装
 
-> Github已经不支持下载(<https://github.com/blog/1302-goodbye-uploads>), 所以原有安装方式已不被支持, 你只能通过编译源代码打包使用.
+- 安装 [jenv](https://github.com/linux-china/jenv)
+- 执行命令: `$ jenv install housemd`
 
 ## 编译打包
 
 在此之前需要有:
 
-- JDK 6 +
+- JDK 6 
 - [sbt](https://github.com/harrah/xsbt)
 
 到命令行下, 执行下面的命令:
