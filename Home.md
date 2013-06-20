@@ -8,3 +8,5 @@
 
 [Use Cases](wiki/UseCases)
 
+[为什么要有HouseMD](wiki/Why-HouseMD)
+
