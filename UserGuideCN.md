@@ -32,43 +32,17 @@
 - 自身源码精简短小, 易于阅读掌握, 易于定制扩展 
 
 
-
 ## 安装
 
 - 安装 [jenv](https://github.com/linux-china/jenv)
 - 执行命令: `$ jenv install housemd`
 
-## 编译打包
-
-在此之前需要有:
-
-- JDK 6 
-- [sbt](https://github.com/harrah/xsbt)
-
-到命令行下, 执行下面的命令:
-
-    $ git clone https://github.com/zhongl/HouseMD.git housemd
-    $ cd housemd
-    $ sbt proguard
-
-在`target/scala-x.x.x/`会生成一个名为 `housemd_x.x.x-x.x.x.min.jar` 可执行包.
-
 > 注意: 此版本尚不支持Windows, 欢迎你来帮大家实现.
-
-## 运行
-
-    $ java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd_x.x.x-x.x.x.min.jar [OPTIONS] <pid>
-
-> 注意: 在 Mac OSX,  `-Xbootclasspath` 可以不要.
-
-> 建议根据上面的命令行创建一个启动脚本, 方便日后使用.
-
 
 ## 入门
 
 ### 启动
 
-假定你创建了一个名为`housemd`的启动脚本, 并将它配置到了 **PATH** 中, 在命令行输入:
 
     > housemd -h
 
@@ -245,6 +219,29 @@
 > 实时显示的行记录每列的含义依次是： 属性全名， 属性值， 自身对象实例 ， 此类的类加载器
 
 更多信息请见[常见问题解答](FAQCN), 或指令帮助
+
+## 编译打包
+
+在此之前需要有:
+
+- JDK 6 
+- [sbt](https://github.com/harrah/xsbt)
+
+到命令行下, 执行下面的命令:
+
+    $ git clone https://github.com/zhongl/HouseMD.git housemd
+    $ cd housemd
+    $ sbt proguard
+
+在`target/scala-x.x.x/`会生成一个名为 `housemd_x.x.x-x.x.x.min.jar` 可执行包.
+
+
+### 运行
+
+    $ java -Xbootclasspath/a:$JAVA_HOME/lib/tools.jar -jar housemd_x.x.x-x.x.x.min.jar [OPTIONS] <pid>
+
+> 注意: 在 Mac OSX,  `-Xbootclasspath` 可以不要.
+
 
 ## 历史版本和未来规划
 
